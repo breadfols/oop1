@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace ChessMovesApp
 {
-    class Program
+    public class Program
     {
         static void Main(string[] args)
         {
@@ -46,7 +46,7 @@ namespace ChessMovesApp
             }
         }
 
-        static (string piece, string position) ParseInput(string input)
+        public static (string piece, string position) ParseInput(string input)
         {
             if (string.IsNullOrWhiteSpace(input)) return (null, null);
 
@@ -65,7 +65,7 @@ namespace ChessMovesApp
             return (piece, position);
         }
 
-        static List<string> GetPossibleMoves(string piece, string position)
+        public static List<string> GetPossibleMoves(string piece, string position)
         {
             switch (piece.ToLower())
             {
@@ -82,7 +82,7 @@ namespace ChessMovesApp
             }
         }
 
-        static List<string> GetKingMoves(string position)
+        public static List<string> GetKingMoves(string position)
         {
             List<string> moves = new List<string>();
             char file = position[0];
@@ -104,7 +104,7 @@ namespace ChessMovesApp
             return moves;
         }
 
-        static List<string> GetQueenMoves(string position)
+        public static List<string> GetQueenMoves(string position)
         {
             List<string> moves = new List<string>();
             moves.AddRange(GetRookMoves(position));
@@ -112,7 +112,7 @@ namespace ChessMovesApp
             return moves;
         }
 
-        static List<string> GetRookMoves(string position)
+        public static List<string> GetRookMoves(string position)
         {
             List<string> moves = new List<string>();
             char file = position[0];
@@ -129,7 +129,7 @@ namespace ChessMovesApp
             return moves;
         }
 
-        static List<string> GetBishopMoves(string position)
+        public static List<string> GetBishopMoves(string position)
         {
             List<string> moves = new List<string>();
             char file = position[0];
